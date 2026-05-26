@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ИнфоСварка | Цифровая трансформация сварочных технологий</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7fc;
+            color: #1a2c3e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* градиентный акцент */
+        :root {
+            --primary: #0b5e7e;
+            --primary-dark: #084c66;
+            --primary-light: #eef5fa;
+            --accent: #f39c12;
+            --accent-dark: #e67e22;
+            --gray-bg: #ffffff;
+            --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header */
+        .hero {
+            background: linear-gradient(135deg, #0a2e3f 0%, #0b5e7e 100%);
+            color: white;
+            padding: 3rem 0 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::after {
+            content: "⚡";
+            font-size: 280px;
+            opacity: 0.04;
+            position: absolute;
+            bottom: -60px;
+            right: -40px;
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .hero h1 {
+            font-size: 2.9rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .hero .tagline {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 680px;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent);
+            padding-left: 1rem;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+        }
+        /* навигация */
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        .nav-links a:hover {
+            border-bottom-color: var(--accent);
+            color: #ffe0b5;
+        }
+
+        /* карточки и секции */
+        section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid #e2edf2;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #0b4b66;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        .card {
+            background: var(--gray-bg);
+            border-radius: 28px;
+            box-shadow: var(--card-shadow);
+            padding: 1.6rem 1.8rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid #eef2f5;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 35px -16px rgba(0,0,0,0.12);
+        }
+        .card-icon {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+        .card p, .card li {
+            color: #2c4458;
+        }
+        .list-styled {
+            padding-left: 1.2rem;
+            margin-top: 0.8rem;
+        }
+        .list-styled li {
+            margin: 0.6rem 0;
+        }
+        .badge-tech {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 0.8rem;
+        }
+        .video-card {
+            background: #0f212e;
+            color: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+        .video-card .video-info {
+            padding: 1.2rem 1.5rem;
+            background: #0a2a36;
+        }
+        .video-placeholder {
+            background: #1e3a48;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            text-align: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+        .fake-video {
+            background: #00000030;
+            border-radius: 20px;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+        .yt-icon {
+            background: #ff0000;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-outline-light {
+            background: transparent;
+            border: 1px solid #ffcd94;
+            border-radius: 40px;
+            padding: 0.3rem 1rem;
+            color: #ffcd94;
+            font-size: 0.8rem;
+            text-decoration: none;
+        }
+        .quote {
+            background: #eef2f7;
+            border-left: 6px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 20px;
+            font-style: normal;
+            font-weight: 500;
+            margin: 1rem 0;
+        }
+        footer {
+            background: #0a2c38;
+            color: #bcd0da;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        @media (max-width: 720px) {
+            .hero h1 { font-size: 2rem; }
+            .section-title { font-size: 1.6rem; }
+            .container { padding: 0 20px; }
+            .card { padding: 1.2rem; }
+        }
+        .inline-icon {
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="container hero-content">
+        <div class="hero-badge"><i class="fas fa-microchip"></i> INDUSTRY 4.0 · SMART WELDING</div>
+        <h1>Внедрение новых информационных технологий в сварке</h1>
+        <div class="tagline">Радикальная трансформация отрасли: точность, производительность, безопасность и качество через цифровые инновации.</div>
+        <div class="nav-links">
+            <a href="#modeling"><i class="fas fa-cube"></i> 3D & Моделирование</a>
+            <a href="#robotics"><i class="fas fa-robot"></i> Роботизация</a>
+            <a href="#ai"><i class="fas fa-brain"></i> Искусственный интеллект</a>
+            <a href="#iot"><i class="fas fa-wifi"></i> IoT</a>
+            <a href="#vr"><i class="fas fa-vr-cardboard"></i> VR/AR</a>
+            <a href="#future"><i class="fas fa-chart-line"></i> Перспективы</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Вступление: трансформация -->
+    <section style="padding-top: 2.5rem;">
+        <div class="container">
+            <div class="grid-2col" style="align-items: center;">
+                <div>
+                    <span style="font-weight: 700; color: #0b5e7e; letter-spacing: 1px;">ЦИФРОВАЯ ЭВОЛЮЦИЯ</span>
+                    <h2 style="font-size: 1.9rem; margin: 0.5rem 0 1rem 0; font-weight: 700;">От дуги до нейросети</h2>
+                    <p style="font-size: 1.05rem;">Современные решения охватывают <strong>моделирование процессов, роботизацию, ИИ, IoT, 3D-визуализацию и обучение с VR/AR</strong>. Внедрение этих технологий повышает конкурентоспособность предприятий, снижает затраты, минимизирует брак и улучшает качество сварных конструкций.</p>
+                    <div class="quote" style="margin-top: 1.2rem;">
+                        <i class="fas fa-chart-simple" style="color: #f39c12; margin-right: 8px;"></i> 
+                        Точность, повторяемость и интеллектуальный контроль — новая философия сварочного производства.
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <i class="fas fa-industry" style="font-size: 6rem; color: #cbdde6;"></i>
+                    <i class="fas fa-microchip" style="font-size: 5rem; color: #0b5e7e; margin-left: -20px;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Компьютерное моделирование и 3D-визуализация -->
+    <section id="modeling" style="background: #ffffff;">
+        <div class="container">
+            <div class="section-title">
+                <i class="fas fa-cube"></i> 
+                <span>Компьютерное моделирование & 3D-визуализация</span>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <h3>Цифровые двойники швов</h3>
+                    <p>Программное обеспечение (например, <strong>«Компас-Вертикаль»</strong>) генерирует электронные описания изделий для всех этапов производства. 3D-моделирование помогает:</p>
+                    <ul class="list-styled">
+                        <li>✅ Оценивать совместимость деталей и предсказывать проблемы на этапе проектирования</li>
+                        <li>✅ Рассчитывать параметры сварки (глубину провара, угол наклона электрода)</li>
+                        <li>✅ Моделировать сценарии нагрузки на швы, минимизируя риск дефектов</li>
+                        <li>✅ Визуализировать внутренние процессы: плавление металла, динамику дуги</li>
+                    </ul>
+                    <span class="badge-tech"><i class="fas fa-chart-line"></i> Оптимизация техпроцессов</span>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-eye"></i></div>
+                    <h3>Погружение в процесс</h3>
+                    <p>Благодаря 3D-визуализации инженеры видят <strong>тепловые поля, градиенты температуры, формирование сварочной ванны</strong>. Это позволяет сократить физические прототипы и ускорить внедрение новых технологических режимов на 30–40%.</p>
+                    <div class="quote" style="margin-top: 1rem; background: #eef5fa;">
+                        <i class="fas fa-fire"></i> Цифровое тестирование швов до реальной сварки — исключение брака.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Роботизация и автоматизация + видео из рутуба -->
+    <section id="robotics" style="background: #f9fdfe;">
+        <div class="container">
+            <div class="section-title">
+                <i class="fas fa-robot"></i>
+                <span>Роботизация и автоматизация</span>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-microchip"></i></div>
+                    <h3>Высокоточные робокомплексы</h3>
+                    <p>Роботизированные сварочные комплексы заменяют ручной труд, обеспечивая высокую точность и скорость. Применяются для MIG/MAG, TIG, плазменной и лазерной сварки.</p>
+                    <ul class="list-styled">
+                        <li>⚡ Снижение влияния человеческого фактора</li>
+                        <li>⚡ Работа в экстремальных условиях (труднодоступные зоны, высокая температура)</li>
+                        <li>⚡ Сокращение времени операций в 2–3 раза</li>
+                        <li>⚡ Экономия материалов за счёт точного дозирования</li>
+                    </ul>
+                </div>
+                <div class="video-card">
+                    <div class="video-placeholder">
+                        <div class="fake-video">
+                            <div><i class="fab fa-youtube" style="color: #ff3b3b; font-size: 2rem;"></i></div>
+                            <div style="margin-top: 10px;"><strong>Роботизированная Сварка /// Сварочный Робот В Работе</strong></div>
+                            <div style="font-size: 0.8rem; margin-top: 5px;"><i class="far fa-clock"></i> 6 минут 6 секунд</div>
+                            <div style="margin-top: 12px;"><span class="btn-outline-light"><i class="fab fa-youtube"></i> Смотреть на RuTube</span></div>
+                            <div style="font-size: 0.7rem; margin-top: 10px;">#сварка #робот</div>
+                        </div>
+                    </div>
+                    <div class="video-info">
+                        <i class="fas fa-play-circle"></i> Видео демонстрирует работу сварочного робота: стабильная дуга, высокая повторяемость, автоматическая коррекция.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Искусственный интеллект и машинное обучение -->
+    <section id="ai">
+        <div class="container">
+            <div class="section-title">
+                <i class="fas fa-brain"></i>
+                <span>Искусственный интеллект и машинное обучение</span>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Адаптивная сварка в реальном времени</h3>
+                    <p>ИИ анализирует данные с датчиков (температура, ток, скорость подачи проволоки) и автоматически корректирует параметры. Системы с машинным зрением обнаруживают прихватки и адаптируют настройки для качественного соединения.</p>
+                    <ul class="list-styled">
+                        <li>📈 Прогнозирование износа оборудования и планирование ТО</li>
+                        <li>⚙️ Генерация сварочных программ (WPS за 5 минут вместо 2 дней)</li>
+                        <li>🔍 Контроль качества швов: дефекты, глубина проплавления, однородность</li>
+                        <li>🧠 Самообучение алгоритмов для стали, алюминия, титана</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-microscope"></i></div>
+                    <h3>Машинное зрение + AI</h3>
+                    <p>Нейросети анализируют геометрию шва и дугу, корректируя движение робота в реальном времени. Точность обнаружения дефектов достигает 97%, что сокращает затраты на неразрушающий контроль.</p>
+                    <span class="badge-tech"><i class="fas fa-chart-simple"></i> +40% производительности</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- IoT и машинное зрение (объединённый блок) -->
+    <section id="iot" style="background: #f9fdfe;">
+        <div class="container">
+            <div class="section-title">
+                <i class="fas fa-wifi"></i>
+                <span>Интернет вещей (IoT) и системы машинного зрения</span>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <h3>Smart Factory для сварки</h3>
+                    <p>Датчики и IoT-платформы собирают данные о работе оборудования, параметрах сварки и условиях производства в реальном времени. Это позволяет:</p>
+                    <ul class="list-styled">
+                        <li>📡 Мониторить процессы удалённо</li>
+                        <li>📊 Анализировать эффективность работы оборудования (OEE)</li>
+                        <li>🔧 Прогнозировать обслуживание</li>
+                        <li>🔄 Интегрировать с ERP/MES-системами</li>
+                    </ul>
+                    <div class="quote" style="margin: 0.8rem 0 0 0; padding: 0.8rem;"><i class="fas fa-chart-simple"></i> <strong>Пример:</strong> платформа WeldCloud от Lincoln Electric для анализа параметров сварки.</div>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-camera"></i></div>
+                    <h3>Машинное зрение в действии</h3>
+                    <p>Камеры и сенсоры контролируют качество шва, положение деталей, зазоры. Системы технического зрения анализируют геометрию сварного шва и дугу, корректируя движение робота и параметры сварки в миллисекундах.</p>
+                    <ul class="list-styled">
+                        <li>🎥 Высокоскоростная видеодиагностика</li>
+                        <li>🎯 Автоматическая подстройка под зазор</li>
+                        <li>📋 Цифровой протокол качества каждого шва</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VR/AR и гибридные технологии -->
+    <section id="vr">
+        <div class="container">
+            <div class="section-title">
+                <i class="fas fa-vr-cardboard"></i>
+                <span>VR/AR и гибридные технологии</span>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-glasses"></i></div>
+                    <h3>VR-тренажёры для сварщиков</h3>
+                    <p>Безопасное обучение в виртуальной среде: отработка навыков без расхода материалов и риска травм. AR-очки проецируют инструкции, режимы и параметры прямо в поле зрения мастера, что критически важно для сложных узлов.</p>
+                    <p><strong>Преимущества:</strong> снижение затрат на обучение до 60%, ускорение сертификации персонала.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-fist-raised"></i></div>
+                    <h3>Гибридные процессы</h3>
+                    <p>Лазерная сварка в сочетании с дуговыми методами (лазер+дуга) позволяет соединять толстые металлические конструкции с высокой скоростью. Особенно востребовано в судостроении и строительстве трубопроводов.</p>
+                    <div class="badge-tech"><i class="fas fa-bolt"></i> Комбинированные методы повышают прочность шва на 30%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Перспективы развития -->
+    <section id="future" style="background: linear-gradient(120deg, #eef2f7, #ffffff);">
+        <div class="container">
+            <div class="section-title">
+                <i class="fas fa-chart-line"></i>
+                <span>Перспективы развития & Цифровое будущее</span>
+            </div>
+            <div class="grid-2col">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Автономные коботы и облачный ИИ</h3>
+                    <p>Ожидается дальнейшая интеграция IoT, развитие автономных роботизированных комплексов на базе ИИ, облачные сервисы для обучения нейросетей. Коллаборативные роботы (коботы) безопасно работают рядом с человеком без ограждений.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-copy"></i></div>
+                    <h3>Цифровые двойники линий</h3>
+                    <p>Создание полных цифровых двойников сварочных линий для тестирования новых режимов без остановки производства. Моделирование «что-если» позволяет экономить миллионы на экспериментах.</p>
+                    <p><i class="fas fa-chart-simple inline-icon"></i> Повышение конкурентоспособности, снижение затрат, минимизация брака — главные драйверы цифровой трансформации.</p>
+                </div>
+            </div>
+            <div class="quote" style="margin-top: 1.5rem; text-align: center; background: #ffffffcc;">
+                <i class="fas fa-globe-americas"></i>  «Технологии Industry 4.0 превращают сварку из ремесла в высокоточное цифровое производство»
+            </div>
+        </div>
+    </section>
+
+    <!-- итоговый блок резюме -->
+    <section style="padding: 2rem 0 3rem 0;">
+        <div class="container">
+            <div style="background: #0b5e7e; color: white; border-radius: 36px; padding: 2rem; text-align: center;">
+                <i class="fas fa-chalkboard-user" style="font-size: 2.5rem; opacity: 0.9;"></i>
+                <h3 style="font-size: 1.8rem; margin: 0.5rem 0;">Инновации уже здесь</h3>
+                <p style="max-width: 700px; margin: 0 auto;">От моделирования в «Компас-Вертикаль» до нейросетевого контроля швов — новые ИТ в сварке создают беспрецедентный уровень качества, безопасности и экономической эффективности. Будущее за цифровыми двойниками, автономными роботами и интеллектуальными средами обучения.</p>
+                <div style="margin-top: 1.5rem;">
+                    <span class="badge-tech" style="background: #f39c12; color:#1e2f3a;">#SmartWelding</span>
+                    <span class="badge-tech" style="background: #f39c12; color:#1e2f3a;">#AIinIndustry</span>
+                    <span class="badge-tech" style="background: #f39c12; color:#1e2f3a;">#DigitalTwin</span>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p><i class="far fa-copyright"></i> 2025 · Информационные технологии в сварочном производстве</p>
+        <p style="font-size: 0.8rem; margin-top: 8px;">Материалы на основе передовых исследований, данные о роботизации, AI и IoT-платформах для промышленности</p>
+        <div style="margin-top: 12px;">
+            <i class="fab fa-python"></i> <i class="fas fa-microchip"></i> <i class="fas fa-cogs"></i>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
